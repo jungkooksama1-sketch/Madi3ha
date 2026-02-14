@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madiha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    height:100vh;
+    background:#4b0012;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Playfair Display',serif;
+    color:white;
+}
+
+/* Falling flowers */
+.petal{
+    position:fixed;
+    top:-30px;
+    font-size:22px;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:0;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+    width:100%;
+    padding:20px;
+}
+
+.title{
+    font-family:'Great Vibes',cursive;
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+#question{
+    animation:fadeIn 1s ease;
+}
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:none;}
+}
+
+.buttons{
+    margin-top:18px;
+    display:flex;
+    flex-direction:row; /* ✅ FIX */
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+}
+
+button{
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#b0002f;
+    color:white;
+    box-shadow:0 0 18px rgba(255,0,80,.9);
+}
+
+.no{
+    background:#eee;
+    position:relative;
+    transition:transform .25s ease;
+}
+
+/* Envelope wrapper */
+.envelope-wrapper{
+    display:none;
+    animation:fadeIn 1.2s ease;
+}
+
+.envelope-box{
+    position:relative;
+    width:320px;
+    height:240px;
+    margin:30px auto 0;
+}
+
+.envelope{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#7c001f,#a0002e);
+    border-radius:8px;
+    box-shadow:0 18px 30px rgba(0,0,0,.6);
+    z-index:3;
+}
+
+.flap{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(145deg,#8b0028,#b30035);
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    transform-origin:top;
+    transition:transform .9s ease;
+    z-index:5;
+}
+
+.letter{
+    position:absolute;
+    left:6%;
+    top:30px;
+    width:88%;
+    max-height:220px;
+    overflow-y:auto;
+    background:#fffaf0;
+    padding:20px;
+    border-radius:4px;
+    color:#333;
+    font-size:15px;
+    line-height:1.7;
+    box-shadow:0 14px 26px rgba(0,0,0,.45);
+    transform:translateY(120px);
+    opacity:0;
+    transition:transform 1.2s ease, opacity .8s ease;
+    z-index:1;
+}
+
+.seal{
+    position:absolute;
+    width:48px;
+    height:48px;
+    background:radial-gradient(circle at 30% 30%,#ff6b87,#7a001d);
+    border-radius:50%;
+    bottom:58px;
+    left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 6px 12px rgba(0,0,0,.6);
+    z-index:6;
+    cursor:pointer;
+}
+
+.open .flap{transform:rotateX(180deg);}
+.open .seal{opacity:0;}
+.show-letter .letter{
+    transform:translateY(-40px);
+    opacity:1;
+    z-index:7;
+}
+
+.hint{
+    margin-top:12px;
+    font-size:14px;
+    opacity:.85;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="question">
+    <div class="title">Will you be my Valentine? 🌹</div>
+    <div class="buttons">
+        <button class="yes" onclick="showEnvelope()">Yes 💖</button>
+        <button class="no" id="noBtn">No 💔</button>
+    </div>
+</div>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="title">You got a mail 💌</div>
+
+    <div class="envelope-box" id="env">
+        <div class="letter">
+            <b>Madiha Dearest ❤️</b><br><br>
+            It’s been five years, and somehow time both flew and stood still.
+            We’ve shared moments that don’t need explaining, just being there,
+            talking, laughing, existing in the same space.<br><br>
+
+            You’ve been a constant in ways you probably don’t even realize.
+            Comforting. Familiar. Special. There’s a comfort I associate with you, and it’s rare. No matter where life leads, knowing you has been something meaningful to me.<br><br> You mean more to me than I usually show.<br> I don't know where life takes us next, but I do know, knowing you has made my life softer and brighter. <br><br>
+
+            <b>Happy Valentine’s Day.<br>
+            You mean a lot to me 💕</b><br>
+            — Suhaib pz
+        </div>
+
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal" id="seal"></div>
+    </div>
+
+    <div class="hint" id="hint">Tap the wax seal to open 💌</div>
+</div>
+
+</div>
+
+<div id="musicPlayer" style="display:none;"></div>
+
+<script>
+for(let i=0;i<18;i++){
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌺";
+    p.style.left=Math.random()*100+"vw";
+    p.style.animationDuration=5+Math.random()*5+"s";
+    document.body.appendChild(p);
+}
+
+let musicStarted=false;
+function startMusicOnce(){
+    if(musicStarted) return;
+    musicStarted=true;
+    document.getElementById("musicPlayer").innerHTML =
+      `<iframe width="0" height="0"
+        src="https://www.youtube.com/embed/8N-qO3sPMjc?autoplay=1&loop=1&playlist=8N-qO3sPMjc"
+        allow="autoplay"></iframe>`;
+}
+window.addEventListener("pointerdown", startMusicOnce, { capture:true, once:true });
+
+const noBtn=document.getElementById("noBtn");
+let noCount=0;
+
+function moveNo(){
+    if(noCount < 3){
+        noBtn.style.transform =
+          `translate(${Math.random()*200-100}px,${Math.random()*120-60}px)`;
+        noCount++;
+    } else {
+        noBtn.style.transform = "none";
+        noBtn.style.position = "static";
+        noBtn.textContent = "OK, but at least read my letter 😓";
+        noBtn.onclick = null;
+        noBtn.onmouseenter = null;
+    }
+}
+noBtn.onclick = moveNo;
+noBtn.onmouseenter = moveNo;
+
+function showEnvelope(){
+    document.getElementById("question").style.display="none";
+    document.getElementById("envelopeWrapper").style.display="block";
+}
+
+let opened=false;
+document.getElementById("seal").addEventListener("click",()=>{
+    if(opened) return;
+    opened=true;
+    document.getElementById("hint").style.display="none";
+    const env=document.getElementById("env");
+    env.classList.add("open");
+    setTimeout(()=>env.classList.add("show-letter"),700);
+});
+</script>
+
+</body>
+</html>
